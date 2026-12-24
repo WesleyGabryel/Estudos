@@ -14,11 +14,10 @@ window.addEventListener('hashchange',stopAudio);
 nav.push(['tutor','Tutor e anotações','pen']);
 renderNav=()=>{let links=nav.map(x=>'<a href="#'+x[0]+'" class="nav-link '+(route===x[0]?'active':'')+'">'+icon(x[2])+x[1]+'</a>');$('#nav-study').innerHTML=links.slice(0,6).join('');$('#nav-op').innerHTML=links.slice(6,9).join('');$('#crumb').textContent=nav.find(x=>x[0]===route)[1]};
 function controls(){let v=state.sound?'Desativar efeitos sonoros':'Ativar efeitos sonoros';$('.avatar').innerHTML='<button class="sonic" aria-label="'+v+'" title="'+v+'" aria-pressed="'+!!state.sound+'"><span></span><span></span><span></span><span></span></button><b class="rank">Nível '+level()+'</b>'}
-avatar=()=>'<div class="mascot" role="img" aria-label="Coruja de estudos nível '+level()+'"></div>';
 render=()=>{if(route==='tutor'){renderNav();content.innerHTML=tutor();$('#nav-study').insertAdjacentHTML('beforeend',$('#nav-op').children[0].outerHTML+$('#nav-op').children[1].outerHTML);$('#nav-op').innerHTML=$('#nav-op').lastElementChild.outerHTML}else previousRender();
 $('#nav-study').insertAdjacentHTML('beforeend','<a href="#tutor" class="nav-link '+(route==='tutor'?'active':'')+'">'+icon('pen')+'Tutor e anotações</a>');
 controls();document.title=$('#crumb').textContent+' | Estudos';
-if(route==='inicio')$('.player').insertAdjacentHTML('beforeend','<a class="button gold" href="#tutor">O que preciso melhorar?</a>');
+if(route==="inicio")$(".player").outerHTML=carreira();
 if(route==='flashcards'&&$('#heard'))$('#heard').insertAdjacentHTML('beforebegin',button('Parar áudio','stop','button secondary small')+'<span id="playStatus"></span>');
 if(route==='simulados'&&quizResult)content.insertAdjacentHTML('afterbegin','<div class="test-box"><a class="button ghost" href="#tutor">Analisar meu desempenho</a></div><br>');
 if(route==='motivacao')$('.page-heading').insertAdjacentHTML('beforeend','<button class="button secondary" id="realVoices">Vozes reais</button>');if($('#realVoices'))$('#realVoices').onclick=()=>$('#listen').scrollIntoView({behavior:'smooth'})};

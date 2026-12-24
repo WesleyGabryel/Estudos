@@ -18,4 +18,4 @@ Na raiz do projeto rode `python3 -m http.server 8080` e abra http://localhost:80
 
 As reflexões são textos próprios, narrados por síntese em português brasileiro com Piper, modelo [Faber](https://huggingface.co/rhasspy/piper-voices/tree/main/pt/pt_BR/faber/medium). Os arquivos fala0.js a fala5.js contêm MP3 incorporados. O botão ao lado do nível controla apenas os efeitos de XP. O reconhecimento de fala depende do navegador e pode processar a voz online. Os players de YouTube e Spotify são carregados ao selecionar conteúdo externo.
 
-Fotos da PRF creditadas no rodapé. [Brasão da PRF](https://commons.wikimedia.org/wiki/File:PRF_new.png). Mascote original criada com geração de imagem.
+Fotos da PRF creditadas no rodapé. [Brasão da PRF](https://commons.wikimedia.org/wiki/File:PRF_new.png). Retratos originais criados com geração de imagem. As nove formas são desbloqueadas em 0, 100, 300, 500, 800, 1200, 1700, 2300 e 3000 XP. Os níveis são apenas metas de treino.
