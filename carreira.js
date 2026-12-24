@@ -23,9 +23,10 @@ function retrato(i,large=false){
  const n=Math.max(0,Math.min(14,i)),tier=Math.floor(n/3),elite=n>=12;
  const glow=n>=12?'#ffd46e':n>=9?'#b49aff':n>=6?'#50e5ff':n>=3?'#6bb9ff':'#a8d6ff';
  const coat=n>=9,vest=n>=3,helmet=n>=11,visor=n>=7;
- const uniform=n<3?'#43556a':n<6?'#193d62':n<9?'#102e54':n<12?'#172b4d':'#101a32';
- const trim=n>=12?'#e5b857':n>=6?'#78d4f4':'#c8d7e6';
- const art='<svg class="prf-anime-character" viewBox="0 0 240 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Personagem masculino estilo anime com uniforme que evolui conforme o XP"><defs>'+
+ const outfits=['#596775','#315a76','#3e6079','#234d76','#16416a','#1d526d','#145c67','#126071','#17496c','#342d60','#35285c','#3c2b66','#47325b','#49324d','#292944'];
+ const uniform=outfits[n];
+ const trims=['#d3dde5','#83cde9','#e9e2a2','#9bd2f6','#f0c66d','#c4d2ff','#72f0d8','#64e2f4','#a0f1ff','#c9b2ff','#bd91ff','#d3a6ff','#ffcf83','#ffad78','#ffe788'];const trim=trims[n];
+ let art='<svg class="prf-anime-character" viewBox="0 0 240 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Personagem masculino estilo anime com uniforme que evolui conforme o XP"><defs>'+
  '<linearGradient id="fabric'+n+'" x2="1" y2="1"><stop stop-color="#617c9a"/><stop offset=".34" stop-color="'+uniform+'"/><stop offset="1" stop-color="#080f21"/></linearGradient>'+
  '<linearGradient id="skin'+n+'" x2="1" y2="1"><stop stop-color="#ffdfb5"/><stop offset=".5" stop-color="#db9b76"/><stop offset="1" stop-color="#8d4f42"/></linearGradient>'+
  '<linearGradient id="metal'+n+'" x2="1" y2="1"><stop stop-color="#fff2b2"/><stop offset=".45" stop-color="'+trim+'"/><stop offset="1" stop-color="#695431"/></linearGradient></defs>'+
@@ -65,6 +66,27 @@ function retrato(i,large=false){
  (helmet?'<path d="M78 77L81 52L94 37L119 31L146 38L161 54L161 77L148 70L135 63L119 70L105 62L89 74Z" fill="#101d31" stroke="'+trim+'" stroke-width="4"/><path d="M102 44L139 44" stroke="'+trim+'" stroke-width="4"/>':'')+
  (elite?'<path d="M120 183L126 195L140 198L130 207L132 222L120 215L108 222L110 207L100 198L114 195Z" fill="url(#metal'+n+')" stroke="#fff0ad" stroke-width="2"/><path d="M74 160L83 145L98 153M142 153L158 145L167 160" stroke="'+trim+'" stroke-width="5"/>':'')+
  '</svg>';
+
+ // Cada graduação ganha peças VISÍVEIS, não apenas uma aura diferente.
+ const insignia='<g stroke="#081525" stroke-width="2"><circle cx="120" cy="211" r="'+(5+n*.55)+'" fill="'+trim+'"/><text x="120" y="215" text-anchor="middle" font-family="Arial" font-weight="900" font-size="10" fill="#102033">'+(n+1)+'</text></g>';
+ const accessories=[
+ '<path d="M83 61L120 48L156 61L153 72H85Z" fill="#354454" stroke="#d9e3eb" stroke-width="3"/>',
+ '<path d="M78 60L121 44L163 60L159 75H81Z" fill="#1a344a" stroke="#7bdfff" stroke-width="4"/><path d="M92 65H148" stroke="#c1efff" stroke-width="3"/>',
+ '<path d="M79 61L120 43L163 60L160 75H81Z" fill="#243d52" stroke="#ffe17e" stroke-width="4"/><path d="M109 52H132" stroke="#fff3b4" stroke-width="4"/>',
+ '<path d="M81 144L67 162L91 174L100 150Z M159 144L174 163L151 174L141 150Z" fill="#4d7997" stroke="#b9dff4" stroke-width="4"/>',
+ '<path d="M83 145L66 163L90 178L105 150Z M157 145L176 163L151 178L135 150Z" fill="#c4a254" stroke="#f6e5a2" stroke-width="4"/>',
+ '<path d="M88 171L103 166L105 205L88 208Z M136 166L152 171L152 208L135 205Z" fill="#253950" stroke="#b3c6d9" stroke-width="4"/><path d="M90 181H103M138 181H151" stroke="#f7db8c" stroke-width="3"/>',
+ '<path d="M75 147L57 163L79 194L97 166Z M166 147L183 164L161 194L143 166Z" fill="#0d535a" stroke="#66e7ce" stroke-width="5"/>',
+ '<path d="M82 146L66 165L87 196L103 166Z M158 146L175 165L153 196L137 166Z" fill="#0a536a" stroke="#7bf0ff" stroke-width="5"/><path d="M100 184H142" stroke="#84ffff" stroke-width="4"/>',
+ '<path d="M83 144L65 165L90 197L105 162Z M158 144L177 165L151 197L135 162Z" fill="#204b72" stroke="#b5edff" stroke-width="5"/><path d="M95 216L120 196L145 216L120 241Z" fill="#73e5ff" stroke="#08263c" stroke-width="5"/>',
+ '<path d="M74 145L49 163L67 315L92 289L96 170Z M165 145L190 163L173 315L147 289L143 170Z" fill="#382b68" stroke="#a98dff" stroke-width="5"/>',
+ '<path d="M76 144L42 162L54 341L91 293L99 170Z M164 144L198 162L186 341L149 293L141 170Z" fill="#34296a" stroke="#bf9cff" stroke-width="5"/>',
+ '<path d="M76 144L40 162L52 358L94 296L99 169Z M164 144L200 162L188 358L146 296L141 169Z" fill="#31245b" stroke="#ddc0ff" stroke-width="5"/><path d="M90 60L120 39L152 60" stroke="#c9a5ff" stroke-width="6" fill="none"/>',
+ '<path d="M73 143L36 161L45 363L94 294L99 169Z M167 143L204 161L195 363L146 294L141 169Z" fill="#523557" stroke="#ffd28d" stroke-width="6"/><path d="M91 62L120 36L150 62" stroke="#ffda8d" stroke-width="7" fill="none"/>',
+ '<path d="M72 143L31 160L38 376L94 296L100 168Z M168 143L209 160L202 376L146 296L140 168Z" fill="#603748" stroke="#ffc17e" stroke-width="6"/><path d="M84 66L120 28L157 66" stroke="#ffd27b" stroke-width="7" fill="none"/>',
+ '<path d="M69 141L24 158L30 386L96 298L101 168Z M171 141L216 158L210 386L144 298L139 168Z" fill="#25294f" stroke="#ffe58b" stroke-width="7"/><path d="M81 68L120 21L160 68" stroke="#fff0a3" stroke-width="8" fill="none"/><path d="M120 22V9M99 32L91 18M141 32L149 18" stroke="#fff4c5" stroke-width="5"/>'
+ ];
+ art=art.replace('</svg>',accessories[n]+insignia+'</svg>');
  return '<span class="prf-3d-stage prf-3d-tier-'+tier+' prf-anime-hero" style="--rank-glow:'+glow+';--rank-power:'+n+'"><span class="prf-anime-sky"></span><span class="prf-anime-embers" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="prf-anime-humanoid">'+art+'</span><span class="prf-3d-platform"></span><span class="prf-3d-rank">PRF · '+String(n+1).padStart(2,'0')+'</span></span>';
 }
 function carreira(){
