@@ -9,3 +9,5 @@
 .anime-meter{height:5px;width:100%;border-radius:99px;background:#ffffff24;overflow:hidden}.anime-meter i{height:100%;display:block;border-radius:inherit;background:var(--anime-aura);box-shadow:0 0 8px var(--anime-aura)}
 @keyframes anime-float{50%{transform:translateY(-8px) rotate(-3deg)}}@keyframes anime-pulse{50%{filter:drop-shadow(0 0 23px var(--anime-aura));transform:scale(1.04)}}@keyframes anime-flicker{50%{opacity:.5;transform:scale(1.2)}}@keyframes anime-spark{50%{opacity:.25;transform:translateY(-12px)}}
 @media(prefers-reduced-motion:reduce){.anime-energy,.anime-hero,.anime-flare,.anime-particle{animation:none}}
+
+.anime-energy{width:175px;height:190px;border-radius:32px;overflow:visible}.anime-hero{font-size:unset}.anime-hero svg{display:block;max-width:100%}.anime-flare{font-size:21px;right:10px;bottom:12px}
