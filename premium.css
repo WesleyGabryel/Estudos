@@ -1,0 +1,23 @@
+/* Acabamento premium: progressivo, sem alterar a estrutura existente */
+:root{--shadow:0 12px 35px rgba(20,39,74,.07);--rad:18px}
+body{background:radial-gradient(circle at 85% 5%,rgba(83,132,223,.09),transparent 32%),var(--bg)}
+.sidebar{background:linear-gradient(165deg,#111d33 0%,#182c4c 68%,#101b30 100%);box-shadow:8px 0 35px rgba(8,20,44,.09)}
+.sidebar::before{content:"";height:3px;position:absolute;top:0;left:0;right:0;background:linear-gradient(90deg,#f5c951,#fff2ab,#f5c951)}
+.nav-link{transition:background .22s,transform .22s,box-shadow .22s}
+.nav-link:hover{transform:translateX(3px);background:#294467}
+.nav-link.active{background:linear-gradient(90deg,#314e7b,#253c61);box-shadow:inset 3px 0 #f5cb59,0 6px 18px #09152a24}
+.topbar{background:rgba(255,255,255,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.hero{background:linear-gradient(120deg,#132441 0%,#20477d 65%,#315f99 100%);box-shadow:0 18px 45px #193b692b}
+.hero::before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;right:10%;top:-160px;background:radial-gradient(circle,#ffffff24,transparent 70%);pointer-events:none}
+.panel,.metric,.quick,.flash-card,.goal-box{transition:transform .24s ease,box-shadow .24s ease,border-color .24s ease}
+@media(hover:hover){.panel:hover,.metric:hover{transform:translateY(-2px);box-shadow:0 16px 36px #182c4915}.quick:hover{transform:translateY(-3px)}}
+.button{transition:transform .2s,box-shadow .2s,filter .2s}
+.button:hover:not(:disabled){filter:brightness(1.04);transform:translateY(-1px)}
+.page-heading h1{letter-spacing:-1.2px}
+#cloud-status{max-width:245px;line-height:1.35}
+#cloud-status button{font-size:12px}
+#rota-progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:100;background:linear-gradient(90deg,#f2c94c,#6da4ff);transition:width .2s ease,opacity .3s ease;pointer-events:none}
+#content.rota-enter{animation:rota-enter .4s cubic-bezier(.2,.75,.2,1) both}
+@keyframes rota-enter{from{opacity:.45;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:760px){#cloud-status{max-width:160px;font-size:10px!important}.top-right{gap:7px}.topbar{backdrop-filter:none}.nav-link:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
