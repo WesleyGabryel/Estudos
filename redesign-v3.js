@@ -7,9 +7,7 @@ const dialog=document.createElement('div');dialog.id='rota-dialog';dialog.hidden
 const input=dialog.querySelector('#rota-query'),results=dialog.querySelector('#rota-results');
 let lastFocus=null;
 const links=()=>[...document.querySelectorAll('#nav-study a,#nav-op a,.sidebar nav a')].filter(a=>a.getAttribute('href')?.startsWith('#')).map(a=>({title:a.textContent.trim().replace(/\s+/g,' '),hash:a.getAttribute('href')})).filter((v,i,a)=>v.title&&a.findIndex(w=>w.hash===v.hash)===i);
-const theme=()=>{const dark=document.body.classList.toggle('rota-night');try{localStorage.setItem('rota-prf-theme',dark?'night':'day')}catch(e){};render()};
-try{if(localStorage.getItem('rota-prf-theme')==='night')document.body.classList.add('rota-night')}catch(e){}
-const items=()=>[{title:document.body.classList.contains('rota-night')?'☀ Ativar modo claro':'☾ Ativar modo escuro',action:theme},...links().map(x=>({...x,action:()=>{location.hash=x.hash;close()}}))];
+const items=()=>[...links().map(x=>({...x,action:()=>{location.hash=x.hash;close()}}))];
 function render(){const q=input.value.toLocaleLowerCase('pt-BR').trim();results.replaceChildren();const matches=items().filter(x=>x.title.toLocaleLowerCase('pt-BR').includes(q)).slice(0,14);if(!matches.length){const p=document.createElement('p');p.textContent='Nenhuma página encontrada.';results.append(p);return;}for(const item of matches){const btn=document.createElement('button');btn.type='button';btn.textContent='↗  '+item.title;btn.addEventListener('click',()=>{item.action();if(!item.hash)close()});results.append(btn)}}
 function open(){lastFocus=document.activeElement;dialog.hidden=false;input.value='';render();input.focus();document.body.style.overflow='hidden'}
 function close(){dialog.hidden=true;document.body.style.overflow='';lastFocus?.focus?.()}
