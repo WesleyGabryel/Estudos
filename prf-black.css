@@ -1,0 +1,57 @@
+/* ROTA PRF BLACK — identidade escura permanente, baixo custo gráfico */
+:root{color-scheme:dark;--navy:#050608;--navy2:#101419;--ink:#f2f4f7;--muted:#a2acb8;--border:#293039;--bg:#090b0e;--blue:#f3c34b;--blue-soft:#292318;--yellow:#f5c646;--green:#3fc9a0;--red:#f47777;--white:#11151b;--shadow:0 15px 34px #0006}
+html{background:#090b0e;scrollbar-color:#9b802f #11151b;scrollbar-width:thin;scroll-behavior:smooth}
+body,body.rota-night{color-scheme:dark!important;background:#090b0e!important;color:#f2f4f7!important}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 65% 48% at 85% -20%,#7d65201a,transparent 75%);opacity:.8}
+.sidebar{background:linear-gradient(170deg,#030405,#11151a 65%,#060708)!important;border-right:1px solid #30343b!important}
+.sidebar::before{background:linear-gradient(90deg,#8b701d,#f9d86d,#8b701d)!important}
+.brand strong,.nav-link.active .ico{color:#f5c646!important}
+.brand-mark{background:linear-gradient(135deg,#ffdf7c,#bd9128)!important;color:#090b0e!important}
+.side-title,.side-foot{color:#8793a2!important}
+.nav-link{color:#c3cad4!important}
+.nav-link:hover{background:#20252c!important;color:#fff!important}
+.nav-link.active{background:linear-gradient(90deg,#413619,#1e2228)!important;color:#fff!important;box-shadow:inset 4px 0 #f5c646,0 8px 24px #0007!important;border-color:#5e4b22!important}
+.goal-box{background:linear-gradient(140deg,#1b1c1e,#101216)!important;border:1px solid #5c4b26!important}
+.goal-box strong{color:#fff!important}
+.topbar,body.rota-night .topbar{background:#0c0e12f5!important;border-color:#2d333b!important;color:#e9edf3!important;box-shadow:0 8px 28px #0004!important}
+.top-left,.top-right,.top-right .date{color:#c8d0db!important}
+.avatar{background:linear-gradient(135deg,#f8d567,#aa8126)!important;color:#0b0c0e!important;border-color:#282b30!important}
+.content{color:#e9edf3!important}
+.page-heading h1,.section-title{color:#fff!important}
+.page-heading p,.metric-label,.metric-foot{color:#aeb7c5!important}
+.hero{background:radial-gradient(circle at var(--mx,75%) var(--my,35%),#7b632b66,transparent 43%),linear-gradient(115deg,#0c0e12 0%,#171b21 65%,#24221b 100%)!important;border:1px solid #75602e!important;box-shadow:0 24px 60px #000a,inset 0 1px #f9d36d25!important;transform-style:preserve-3d}
+.hero::after{background:repeating-linear-gradient(125deg,transparent 0 35px,#f9d46a08 36px 37px,transparent 38px 80px)!important}
+.hero h2{color:#fff!important}
+.hero p{color:#c9d0d9!important}
+.eyebrow{color:#ffda77!important}
+.panel,.metric,.quick,.flash-card,body.rota-night .content .panel,body.rota-night .content .metric,body.rota-night .content .quick,body.rota-night .content .flash-card{background:linear-gradient(150deg,#181c22,#11151a)!important;color:#eef1f5!important;border:1px solid #303741!important;box-shadow:0 12px 30px #0005,inset 0 1px #ffffff08!important}
+.panel h2,.panel h3,.metric-value,.quick strong,.flash-card strong{color:#f6f7f9!important}
+.panel p,.panel span,.metric span,.quick span{color:inherit}
+@media(hover:hover) and (pointer:fine){.panel:hover,.metric:hover,.quick:hover{border-color:#8c7135!important;box-shadow:0 18px 42px #0009,0 0 0 1px #a1823520!important}}
+.button,.icon-btn{transition:background .2s,transform .2s,border-color .2s,box-shadow .2s}
+.button:not(:disabled):hover{box-shadow:0 9px 25px #0009}
+input,select,textarea{background:#0e1116!important;color:#f0f3f7!important;border-color:#3b434e!important}
+input::placeholder,textarea::placeholder{color:#8b95a4!important}
+input:focus,select:focus,textarea:focus{outline-color:#f5c646!important}
+table,th,td{border-color:#303741!important;color:#e6eaf0!important}
+th{background:#1e232a!important}
+tr:nth-child(even){background:#171b20}
+a{accent-color:#f5c646}
+#toast{color:#fff}
+footer{color:#9aa5b3!important;border-color:#2e343b!important}
+#rota-command{background:linear-gradient(135deg,#2a2417,#0c0e11)!important;color:#f6d778!important;border:1px solid #8d7131!important;box-shadow:0 14px 36px #000b!important}
+#rota-command kbd{color:#f4d16b!important;border-color:#6e592c!important}
+#rota-dialog{background:#000c!important;backdrop-filter:blur(4px)}
+.rota-search-box{background:#14171b!important;border:1px solid #6b562c!important;box-shadow:0 30px 90px #000e!important;color:#f3f5f7!important}
+.rota-search-box input{background:#090b0e!important;border-color:#42474e!important;color:#fff!important}
+.rota-search-head button,#rota-results button{background:#20242a!important;color:#f1f3f6!important}
+#rota-results button:hover,#rota-results button:focus-visible{background:#40351f!important}
+#rota-ambient{opacity:.18!important}
+#rota-ambient span:nth-child(1),#rota-ambient span:nth-child(2),#rota-ambient span:nth-child(3){background:#f5c64633!important}
+#rota-scroll-track{position:fixed;top:0;left:0;right:0;height:3px;z-index:100;pointer-events:none}
+#rota-scroll-bar{height:100%;width:0;background:linear-gradient(90deg,#947323,#ffdf75);box-shadow:0 0 12px #f5c64655;transform-origin:left;transition:width .08s linear}
+#rota-cursor-glow{position:fixed;left:0;top:0;width:290px;height:290px;border-radius:50%;background:radial-gradient(circle,#e8b94e12,transparent 65%);transform:translate3d(-50%,-50%,0);pointer-events:none;z-index:2;will-change:transform}
+.rota-reveal{animation:rota-reveal .48s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rota-reveal{from{opacity:.3;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:760px){#rota-cursor-glow{display:none}.hero{transform:none!important}.topbar{backdrop-filter:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#rota-cursor-glow{display:none}.rota-reveal{animation:none}#rota-scroll-bar{transition:none}}
