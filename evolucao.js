@@ -25,9 +25,6 @@ case 'revision':go('revisao');break;
 case 'one':startQuiz(QUESTIONS.filter(q=>q.id===id));break;
 case 'due':if(due().length)startQuiz(due());else toast('Sem pendências. Faça um treino novo.');break;
 case 'sound':state.sound=!state.sound;save();ping();render();break;
-case 'cat':category=id;speaker=Math.max(0,talks.findIndex(t=>t[1]===id));window.speechSynthesis?.cancel();render();break;
-case 'talk':speaker=+id;render();case 'say':speak(talks[speaker][2],true);break;
-case 'stop':window.speechSynthesis?.cancel();break;
 case 'hear':{let f=flashState.list[flashState.index];speak(flashState.flipped?f.back:f.front);break}
 case 'mic':listen();break;
 case 'roast':state.roast=!state.roast;save();render();break;
