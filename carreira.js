@@ -22,7 +22,7 @@ const levelXP=()=>Math.max(0,Number(state.xp)||0);
 function retrato(i,large=false){
  const n=Math.max(0,Math.min(14,i)),tier=Math.floor(n/3),elite=n>=12;
  const glow=n>=12?'#ffd46e':n>=9?'#b49aff':n>=6?'#50e5ff':n>=3?'#6bb9ff':'#a8d6ff';
- const coat=n>=9,vest=n>=3,helmet=n>=11,visor=n>=7;
+ const coat=false,vest=false,helmet=n>=11,visor=n>=7;
  const outfits=['#596775','#315a76','#3e6079','#234d76','#16416a','#1d526d','#145c67','#126071','#17496c','#342d60','#35285c','#3c2b66','#47325b','#49324d','#292944'];
  const uniform=outfits[n];
  const trims=['#d3dde5','#83cde9','#e9e2a2','#9bd2f6','#f0c66d','#c4d2ff','#72f0d8','#64e2f4','#a0f1ff','#c9b2ff','#bd91ff','#d3a6ff','#ffcf83','#ffad78','#ffe788'];const trim=trims[n];
