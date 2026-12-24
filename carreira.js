@@ -86,7 +86,37 @@ function retrato(i,large=false){
  '<path d="M72 143L31 160L38 376L94 296L100 168Z M168 143L209 160L202 376L146 296L140 168Z" fill="#603748" stroke="#ffc17e" stroke-width="6"/><path d="M84 66L120 28L157 66" stroke="#ffd27b" stroke-width="7" fill="none"/>',
  '<path d="M69 141L24 158L30 386L96 298L101 168Z M171 141L216 158L210 386L144 298L139 168Z" fill="#25294f" stroke="#ffe58b" stroke-width="7"/><path d="M81 68L120 21L160 68" stroke="#fff0a3" stroke-width="8" fill="none"/><path d="M120 22V9M99 32L91 18M141 32L149 18" stroke="#fff4c5" stroke-width="5"/>'
  ];
- art=art.replace('</svg>',accessories[n]+insignia+'</svg>');
+
+ // Mantém o MESMO rosto e cabelo anime; troca de verdade o traje inteiro.
+ const outfitsFull=[
+ // 0-2: aluno, camisa e jaqueta de treino
+ '<path d="M79 148L104 141L121 171L136 141L162 149L166 261H75Z" fill="#687c8e" stroke="#d2e0e8" stroke-width="4"/><path d="M100 147L121 179L140 147" fill="none" stroke="#f1f5fa" stroke-width="5"/>',
+ '<path d="M78 147L104 141L121 171L136 141L163 148L166 263H75Z" fill="#28516b" stroke="#78c9ed" stroke-width="4"/><path d="M96 169L121 194L145 169" fill="none" stroke="#b8eaff" stroke-width="5"/>',
+ '<path d="M78 148L103 142L120 173L137 142L164 148L165 262H76Z" fill="#314f66" stroke="#f2d479" stroke-width="4"/><path d="M87 195H155M88 228H153" stroke="#e9d58c" stroke-width="5"/>',
+ // 3-5: recruta, uniforme tático
+ '<path d="M78 148L104 141L120 171L137 141L164 148L169 264H72Z" fill="#183b60" stroke="#6aace2" stroke-width="5"/><path d="M91 166H150L157 248H85Z" fill="#172a3f" stroke="#a8d6f4" stroke-width="4"/><path d="M98 185H143M98 211H143" stroke="#688da8" stroke-width="6"/>',
+ '<path d="M77 148L103 141L120 171L138 141L165 148L169 265H72Z" fill="#1c3e63" stroke="#f2ca6d" stroke-width="5"/><path d="M91 165H151L157 248H84Z" fill="#152b45" stroke="#d2ae5b" stroke-width="4"/><rect x="97" y="197" width="47" height="25" rx="3" fill="#314c61" stroke="#f2ca6d" stroke-width="3"/>',
+ '<path d="M76 147L104 140L121 172L137 140L165 147L171 264H70Z" fill="#20455d" stroke="#b9d5ef" stroke-width="5"/><path d="M88 165L153 165L160 250H82Z" fill="#172a3c" stroke="#7d9fb8" stroke-width="5"/><path d="M96 187H146M95 210H146M95 232H146" stroke="#9eb7ce" stroke-width="4"/>',
+ // 6-8: cadete, tecnologia azul/ciano
+ '<path d="M76 148L104 140L120 172L138 140L165 148L171 264H70Z" fill="#103c45" stroke="#59e4cf" stroke-width="6"/><path d="M91 169L120 184L149 169L155 249H85Z" fill="#103141" stroke="#69dddc" stroke-width="4"/><path d="M98 202L120 214L143 202" stroke="#80fff0" stroke-width="6" fill="none"/>',
+ '<path d="M74 147L103 139L120 173L139 139L167 147L174 265H67Z" fill="#123c50" stroke="#61dafa" stroke-width="6"/><path d="M88 170H152L159 247H81Z" fill="#0b2b44" stroke="#9bf2ff" stroke-width="5"/><path d="M100 186L120 201L140 186L120 224Z" fill="#49e2fc" stroke="#dbffff" stroke-width="3"/>',
+ '<path d="M74 147L104 139L120 173L138 139L167 147L175 265H66Z" fill="#163f63" stroke="#b6eaff" stroke-width="6"/><path d="M87 165H154L162 250H78Z" fill="#0d2645" stroke="#65bdf0" stroke-width="5"/><path d="M94 194H147M94 217H147" stroke="#8ddfff" stroke-width="5"/>',
+ // 9-11: veterano, capa anime roxa
+ '<path d="M70 148L104 140L121 173L138 140L171 148L179 269H61Z" fill="#302a5c" stroke="#bca3ff" stroke-width="6"/><path d="M79 161L47 190L50 339L93 288L100 166Z M160 161L192 190L190 339L147 288L140 166Z" fill="#3d316d" stroke="#bca3ff" stroke-width="5"/><path d="M94 191H146" stroke="#bca3ff" stroke-width="7"/>',
+ '<path d="M70 146L104 138L121 173L138 138L171 146L181 268H59Z" fill="#352b65" stroke="#cdaaff" stroke-width="6"/><path d="M78 159L40 184L46 357L95 289L102 164Z M162 159L200 184L194 357L145 289L138 164Z" fill="#4b3379" stroke="#d5b9ff" stroke-width="6"/><path d="M102 188L121 206L139 188" stroke="#e3c9ff" stroke-width="7" fill="none"/>',
+ '<path d="M68 145L104 137L121 172L138 137L173 145L185 269H55Z" fill="#34265f" stroke="#dfb9ff" stroke-width="7"/><path d="M75 156L34 180L40 370L95 291L103 162Z M165 156L206 180L200 370L145 291L137 162Z" fill="#412c76" stroke="#e2c6ff" stroke-width="7"/><path d="M92 189L121 216L149 189" stroke="#e9d1ff" stroke-width="8" fill="none"/>',
+ // 12-14: elite, armadura dourada
+ '<path d="M68 144L103 136L120 174L139 136L173 144L185 270H55Z" fill="#4d304c" stroke="#f5c878" stroke-width="7"/><path d="M76 159L35 184L41 371L94 292L102 164Z M164 159L205 184L199 371L146 292L138 164Z" fill="#67384f" stroke="#ffdd93" stroke-width="7"/><path d="M92 184L120 208L148 184" stroke="#ffe5aa" stroke-width="8" fill="none"/>',
+ '<path d="M65 142L103 134L120 173L140 134L176 142L190 271H50Z" fill="#4e2e45" stroke="#ffd18d" stroke-width="8"/><path d="M73 154L28 177L35 381L94 293L104 162Z M167 154L212 177L205 381L146 293L136 162Z" fill="#773b49" stroke="#ffe2a2" stroke-width="8"/><path d="M90 184L120 215L150 184" stroke="#fff1bc" stroke-width="9" fill="none"/>',
+ '<path d="M62 140L103 132L120 173L141 132L178 140L194 274H46Z" fill="#222b50" stroke="#fff0a8" stroke-width="9"/><path d="M70 151L21 173L27 390L94 295L104 159Z M170 151L219 173L213 390L146 295L136 159Z" fill="#2a315a" stroke="#fff1ae" stroke-width="9"/><path d="M89 180L120 219L151 180" stroke="#fff8ce" stroke-width="10" fill="none"/>'
+ ];
+ const oldClothesStart=art.indexOf('<path d="M83 146L106 137');
+ const oldClothesEnd=art.indexOf('<path d="M104 121',oldClothesStart);
+ // Troca o casaco de base por uma roupa própria da graduação,
+ // sem alterar rosto, cabelo ou identidade do protagonista.
+ if(oldClothesStart>=0&&oldClothesEnd>oldClothesStart)art=art.slice(0,oldClothesStart)+outfitsFull[n]+art.slice(oldClothesEnd);
+
+ art=art.replace('</svg>',insignia+'</svg>');
  return '<span class="prf-3d-stage prf-3d-tier-'+tier+' prf-anime-hero" style="--rank-glow:'+glow+';--rank-power:'+n+'"><span class="prf-anime-sky"></span><span class="prf-anime-embers" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="prf-anime-humanoid">'+art+'</span><span class="prf-3d-platform"></span><span class="prf-3d-rank">PRF · '+String(n+1).padStart(2,'0')+'</span></span>';
 }
 function carreira(){
