@@ -65,9 +65,19 @@
           if (snap.exists() && snap.data().data) {
             // O progresso existente na nuvem tem prioridade ao entrar.
             const remote = snap.data().data;
-            state = {...structuredClone(initial),...remote};
+            const local = state;
+            const merged = {...structuredClone(initial),...remote};
+            // Nunca reduzir XP ou apagar histórico local ao entrar no Google.
+            merged.xp = Math.max(Number(local.xp)||0, Number(remote.xp)||0);
+            const ids = new Set((remote.sessions||[]).map(x=>x.id));
+            merged.sessions = [...(remote.sessions||[]),...(local.sessions||[]).filter(x=>!ids.has(x.id))];
+            merged.errors = {...(remote.errors||{}),...(local.errors||{})};
+            merged.flash = {...(remote.flash||{}),...(local.flash||{})};
+            merged.reviews = {...(remote.reviews||{}),...(local.reviews||{})};
+            state = merged;
             localStorage.setItem(key,JSON.stringify(state));
-            lastSaved=JSON.stringify(state);
+            lastSaved=JSON.stringify(remote);
+            if (JSON.stringify(state)!==lastSaved) schedule();
             render();
           } else { lastSaved=''; schedule(); }
           show('Google conectado · sincronização automática',true);
