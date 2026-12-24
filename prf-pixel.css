@@ -17,3 +17,17 @@
 @keyframes prf-pixel-float{50%{transform:translateY(-6px)}}@keyframes prf-pixel-spark{50%{opacity:.2;transform:translateY(-9px) rotate(25deg)}}
 @media(prefers-reduced-motion:reduce){.prf-pixel-stage,.prf-pixel-spark{animation:none}}
 @media(max-width:650px){.pixel-journey{flex-wrap:wrap;padding:12px}.pixel-journey .picture{min-width:100px;min-height:145px}.pixel-preview{flex-wrap:wrap}}
+
+/* Retrato 2.0: profundidade, iluminação cinematográfica e proporções humanas. */
+.pixel-journey{background:radial-gradient(ellipse at 15% 60%,#1e5b7950,transparent 45%),linear-gradient(120deg,#112e47,#131c2d 55%,#090e17)!important;box-shadow:inset 0 1px 0 #b3dfff22,0 12px 38px #0005}
+.pixel-journey .picture{position:relative;overflow:hidden}
+.pixel-journey .picture:before{content:"";position:absolute;width:180px;height:180px;top:6px;left:50%;transform:translateX(-50%);border:1px solid #77d5ff30;border-radius:50%;box-shadow:0 0 45px #2b9de944,inset 0 0 35px #2b9de91c;pointer-events:none}
+.prf-pixel-man{width:150px;height:200px;image-rendering:auto;filter:drop-shadow(0 8px 4px #000a) drop-shadow(0 0 8px #2b89b944)}
+.prf-pixel-stage{min-height:210px;min-width:155px;filter:none}
+.pixel-journey .prf-pixel-stage{min-width:175px;min-height:220px}
+.pixel-journey .prf-pixel-man{width:160px;height:220px}
+.pixel-preview .prf-pixel-man{width:160px;height:210px}
+.pixel-stage-grid .prf-pixel-man{width:80px;height:110px}
+.pixel-stage-grid .prf-pixel-stage{min-height:120px;min-width:90px}
+.pixel-rank-4{filter:drop-shadow(0 0 13px #f6d36788)}
+@media(max-width:650px){.pixel-journey .prf-pixel-man{width:135px;height:185px}.pixel-journey .prf-pixel-stage{min-width:130px;min-height:190px}}
