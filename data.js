@@ -5,7 +5,13 @@ const SUBJECTS=[
 ['const','Dir. Constitucional','scale','Direitos fundamentais'],
 ['info','Informática','monitor','Hardware e segurança'],
 ['arq','Arquivologia','folder','Classificação e protocolo'],
-['prf','Legislação PRF','shield','CTB e atribuições']
+['prf','Legislação PRF','shield','CTB e atribuições'],
+['admin','Administração Geral','landmark','Planejamento, organização, direção e controle'],
+['publica','Administração Pública','landmark','Gestão pública e governança'],
+['etica','Ética no Serviço Público','scale','Ética e conduta funcional'],
+['mat','Matemática Básica','brain','Aritmética e porcentagem'],
+['atend','Atendimento ao Público','book','Comunicação e atendimento'],
+['red','Redação Oficial','book','Comunicações oficiais']
 ];
 // Itens autorais para treinamento; não são questões oficiais de banca.
 const RAW=[
