@@ -23,10 +23,10 @@ function videoAction(k,id){watching=false;if(k==='genre'){genre=id;lesson=Math.m
 action=a=>{let [k,id]=a.split(':');if(['genre','movie','playVideo'].includes(k))return videoAction(k,id);if(k==='stop')return stopAudio();if(['hear','mic','flashNext','flashAgain','flashKnow','flip','cat'].includes(k))stopAudio();if(k==='say'&&$('#external'))$('#external').innerHTML='';if(route==='tutor'&&!['practice','sound'].includes(k))return noteAction(k,id);if(k==='sound'){state.sound=!state.sound;save();ping();return controls()}previousAction(a)};
 window.addEventListener('hashchange',stopAudio);
 nav.push(['tutor','IA de estudos','pen']);
-renderNav=()=>{let links=nav.map(x=>'<a href="#'+x[0]+'" class="nav-link '+(route===x[0]?'active':'')+'">'+icon(x[2])+x[1]+'</a>');$('#nav-study').innerHTML=links.slice(0,6).join('');$('#nav-op').innerHTML=links.slice(6,9).join('');$('#crumb').textContent=nav.find(x=>x[0]===route)[1]};
+renderNav=()=>{let links=nav.filter(x=>x[0]!=='tutor').map(x=>'<a href="#'+x[0]+'" class="nav-link '+(route===x[0]?'active':'')+'">'+icon(x[2])+x[1]+'</a>');$('#nav-study').innerHTML=links.slice(0,6).join('');$('#nav-op').innerHTML=links.slice(6,9).join('');$('#crumb').textContent=nav.find(x=>x[0]===route)[1]};
 function controls(){let v=state.sound?'Desativar efeitos sonoros':'Ativar efeitos sonoros';$('.avatar').innerHTML='<button class="sonic" aria-label="'+v+'" title="'+v+'" aria-pressed="'+!!state.sound+'"><span></span><span></span><span></span><span></span></button><b class="rank">Nível '+level()+'</b>'}
 render=()=>{if(route==='tutor'){renderNav();content.innerHTML=tutor();$('#nav-study').insertAdjacentHTML('beforeend',$('#nav-op').children[0].outerHTML+$('#nav-op').children[1].outerHTML);$('#nav-op').innerHTML=$('#nav-op').lastElementChild.outerHTML}else previousRender();
-$('#nav-study').insertAdjacentHTML('beforeend','<a href="#tutor" class="nav-link '+(route==='tutor'?'active':'')+'">'+icon('pen')+'IA de estudos</a>');
+
 controls();document.title=$('#crumb').textContent+' | Estudos';
 if(route==="inicio")$(".player").outerHTML=carreira();
 if(route==='flashcards'&&$('#heard'))$('#heard').insertAdjacentHTML('beforebegin',button('Parar áudio','stop','button secondary small')+'<span id="playStatus"></span>');
