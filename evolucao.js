@@ -1,7 +1,22 @@
 state.xp??=0;state.reviews??={};state.rewards??={};
 nav.splice(6,0,['revisao','Revisão','repeat'],['motivacao','Motivação','flame']);
 const level=()=>1+Math.floor(state.xp/100);
-function avatar(){let rows=['....bbbbbb....','...bnnnnnnb...','..bnnnyynnn b..'.replace(' ',''),'..byyyyyyyyb..','..bbbbbbbbbb..','..bskssssksb..','..bskssssksb..','...bssrrssb...','....bbbbbb....','..bbnnyynn bb..'.replace(' ',''),'.bnynnyynnynb.','.bnnnnyynnnnb.','.bssbbbbbbssb.','..bbnnbbnnbb..','...bnnbbnnb...','..bbbb..bbbb..'];let colors={b:'#080a10',n:level()<3?'#395580':level()<6?'#247f84':'#925bca',y:'#ffcc42',s:'#df9c67',k:'#121722',r:'#964e40'};return '<div class="sprite" aria-label="Personagem nível '+level()+'">'+rows.map(row=>[...row].map(x=>'<i style="background:'+(colors[x]||'transparent')+'"></i>').join('')).join('')+'</div>'}
+function avatar(){
+ const xp=Number(state.xp)||0;
+ const tiers=[
+ [0,'Sung Jinwoo','Solo Leveling · iniciante','#151b31','#334c79','#9cc7ff','🥷'],
+ [200,'Goku','Dragon Ball Z · médio','#f08a22','#f6c344','#ffdd86','🥋'],
+ [500,'Naruto','Naruto · forte','#e97a21','#f9d347','#ffb15d','🦊'],
+ [1000,'Ichigo','Bleach · muito forte','#20202b','#ed7326','#9f73ed','⚔️'],
+ [2000,'PRF','Elite · muito avançado','#152a45','#142b4b','#f4d34e','👮']
+ ];
+ const t=tiers.slice().reverse().find(x=>xp>=x[0])||tiers[0];
+ const next=tiers.find(x=>x[0]>xp);
+ const progress=next?Math.max(0,Math.min(100,Math.round((xp-t[0])/(next[0]-t[0])*100))):100;
+ const [min,name,phase,suit,hair,aura,emoji]=t;
+ const portrait='<svg viewBox="0 0 180 205" width="150" height="170" role="img" aria-label="'+name+' em estilo anime" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="animeAura"><stop stop-color="'+aura+'" stop-opacity=".52"/><stop offset="1" stop-color="'+aura+'" stop-opacity="0"/></radialGradient></defs><ellipse cx="90" cy="100" rx="88" ry="98" fill="url(#animeAura)"/><path d="M15 205 Q20 154 65 143 L116 143 Q165 153 170 205" fill="'+suit+'" stroke="#0b1020" stroke-width="5"/><path d="M72 145 L90 164 L109 145" fill="none" stroke="'+aura+'" stroke-width="5"/><path d="M67 70 Q60 99 71 126 Q90 152 111 125 Q125 92 112 67Z" fill="#e7ae8b" stroke="#34252b" stroke-width="3"/><path d="M55 88 L47 49 L69 59 L66 25 L83 46 L98 17 L106 43 L132 29 L122 63 L135 72 L116 83 L111 66 L86 72 L66 62Z" fill="'+hair+'" stroke="#15151c" stroke-width="4"/><path d="M72 97 L84 99 M98 99 L111 96" stroke="#1d1b22" stroke-width="4" stroke-linecap="round"/><path d="M87 119 L100 119" stroke="#995c56" stroke-width="2"/><path d="M80 108 L78 112 M105 108 L107 112" stroke="#b46e62" stroke-width="2"/><path d="M35 165 L18 146 M148 157 L165 133 M39 51 L28 30 M144 54 L162 39" stroke="'+aura+'" stroke-width="3" opacity=".85"/></svg>';
+ return '<div class="anime-evolution" style="--anime-aura:'+aura+'"><div class="anime-energy"><span class="anime-particle p1">✦</span><span class="anime-particle p2">✧</span><span class="anime-hero" style="font-size:unset">'+portrait+'</span><span class="anime-flare">'+emoji+'</span></div><div class="anime-label"><strong>'+name+'</strong><small>'+phase+'</small><small>'+xp+' XP · '+(next?'Próxima forma: '+next[0]+' XP':'Forma máxima')+'</small></div><div class="anime-meter"><i style="width:'+progress+'%"></i></div></div>';
+}
 function earn(x){if(!x)return;let l=level();state.xp+=x;save();ping();toast('+'+x+' XP'+(level()>l?' • Nível '+level()+' alcançado!':''))}
 const grades=[[50,'Péssimo',1],[75,'Bom',3],[90,'Excelente',7],[101,'Aprovado',15]];
 function grade(rate){return grades.find(g=>rate<g[0])}
