@@ -9,10 +9,9 @@ const faixas=['Solo Leveling · Iniciante','Dragon Ball Z · Médio','Naruto · 
 const faixa=i=>Math.floor(i/3);
 const forma=xp=>etapas.reduce((at,[min],i)=>xp>=min?i:at,0);
 const classe=i=>'fase'+faixa(i);
-const art=['🥷','🥋','🦊','⚔️','👮'];
 function retrato(i){
  const f=faixa(i),phase=i%3;
- return '<span class="portrait anime-portrait '+classe(i)+' phase'+phase+'" role="img" aria-label="'+etapas[i][1]+'"><span class="anime-figure">'+art[f]+'</span><span class="anime-rays">✦</span></span>'
+ return '<span class="portrait anime-portrait '+classe(i)+' phase'+phase+'" style="--x:'+phase*50+'%;--y:'+(f%3)*50+'%" role="img" aria-label="'+etapas[i][1]+'"><span class="anime-rays">✦</span></span>'
 }
 function carreira(){
  const i=forma(state.xp),[min,nome]=etapas[i],next=etapas[i+1],pct=next?(state.xp-min)/(next[0]-min)*100:100;
