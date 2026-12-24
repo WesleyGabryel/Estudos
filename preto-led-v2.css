@@ -23,3 +23,6 @@ input:focus,textarea:focus,select:focus{outline:2px solid #00d9ff!important}
 .flash-card{box-shadow:0 0 24px #00d9ff19!important;border:1px solid #22758c!important}
 @media(max-width:640px){.voice-led-buttons .button{width:100%}.voice-led{padding:16px}.xp-led{margin-top:8px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Esconde o controle de voz antigo para deixar apenas o novo */
+.voice-practice{display:none!important}
