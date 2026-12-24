@@ -1,0 +1,22 @@
+/* Anime 3D power-up: cenografia cinematográfica e animação progressiva. */
+.prf-3d-stage{--anime-power:calc(var(--rank-power) / 14);border:1px solid color-mix(in srgb,var(--rank-glow) 40%,transparent);background:linear-gradient(180deg,#06101e,#0b1b31 56%,#050a15);box-shadow:inset 0 0 35px #0009,inset 0 0 38px color-mix(in srgb,var(--rank-glow) 15%,transparent)}
+.prf-anime-sky{position:absolute;inset:0;z-index:0;background:radial-gradient(ellipse at 50% 72%,color-mix(in srgb,var(--rank-glow) 30%,transparent),transparent 60%),repeating-linear-gradient(115deg,transparent 0 27px,#ffffff08 28px 29px,transparent 30px 58px);animation:anime-sky 9s linear infinite}
+.prf-anime-sky:after{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg at 50% 65%,transparent 0deg,color-mix(in srgb,var(--rank-glow) 16%,transparent) 8deg,transparent 17deg,transparent 40deg,color-mix(in srgb,var(--rank-glow) 14%,transparent) 48deg,transparent 60deg,transparent 90deg);animation:anime-rays 16s linear infinite}
+.prf-anime-energy{position:absolute;inset:8% 13% 9%;z-index:4;pointer-events:none;border-radius:48%;border:1px solid color-mix(in srgb,var(--rank-glow) 30%,transparent);filter:drop-shadow(0 0 8px var(--rank-glow));opacity:.4;animation:anime-pulse 2.3s ease-in-out infinite}
+.prf-3d-tier-0 .prf-anime-energy{opacity:.12}
+.prf-3d-tier-1 .prf-anime-energy{opacity:.26}
+.prf-3d-tier-2 .prf-anime-energy{opacity:.4;border-width:2px}
+.prf-3d-tier-3 .prf-anime-energy{opacity:.6;border-width:3px;box-shadow:0 0 20px color-mix(in srgb,var(--rank-glow) 30%,transparent)}
+.prf-3d-tier-4 .prf-anime-energy{opacity:.8;border-width:3px;box-shadow:0 0 35px color-mix(in srgb,var(--rank-glow) 55%,transparent),inset 0 0 28px color-mix(in srgb,var(--rank-glow) 18%,transparent)}
+.prf-anime-embers{position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden}
+.prf-anime-embers i{position:absolute;bottom:5%;left:var(--left);width:3px;height:12px;border-radius:50%;background:var(--rank-glow);box-shadow:0 0 9px 3px var(--rank-glow);animation:anime-sparks var(--dur) linear infinite;animation-delay:var(--delay)}
+.prf-anime-embers i:nth-child(1){--left:12%;--dur:3.8s;--delay:-1s}.prf-anime-embers i:nth-child(2){--left:23%;--dur:2.9s;--delay:-2s}.prf-anime-embers i:nth-child(3){--left:38%;--dur:3.4s;--delay:-.4s}.prf-anime-embers i:nth-child(4){--left:50%;--dur:4.1s;--delay:-2.5s}.prf-anime-embers i:nth-child(5){--left:65%;--dur:3s;--delay:-1.5s}.prf-anime-embers i:nth-child(6){--left:76%;--dur:3.6s;--delay:-.9s}.prf-anime-embers i:nth-child(7){--left:87%;--dur:4.5s;--delay:-3s}.prf-anime-embers i:nth-child(8){--left:31%;--dur:3.1s;--delay:-2.8s}
+.prf-3d-tier-0 .prf-anime-embers{opacity:.15}.prf-3d-tier-1 .prf-anime-embers{opacity:.35}.prf-3d-tier-2 .prf-anime-embers{opacity:.6}.prf-3d-tier-3 .prf-anime-embers,.prf-3d-tier-4 .prf-anime-embers{opacity:1}
+.prf-anime-lightning{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;background:linear-gradient(125deg,transparent 42%,var(--rank-glow) 43%,transparent 44%) 15% 15%/50% 80% no-repeat,linear-gradient(70deg,transparent 50%,var(--rank-glow) 51%,transparent 52%) 80% 20%/50% 70% no-repeat;filter:drop-shadow(0 0 8px var(--rank-glow));animation:anime-lightning 6s linear infinite}
+.prf-3d-tier-3 .prf-anime-lightning,.prf-3d-tier-4 .prf-anime-lightning{animation-duration:4s}
+.prf-3d-tier-0 .prf-anime-lightning,.prf-3d-tier-1 .prf-anime-lightning,.prf-3d-tier-2 .prf-anime-lightning{display:none}
+.prf-3d-model{filter:contrast(1.12) saturate(1.22) drop-shadow(0 0 12px color-mix(in srgb,var(--rank-glow) 40%,transparent))}
+.prf-3d-poster{filter:contrast(1.1) saturate(1.16) drop-shadow(0 0 12px color-mix(in srgb,var(--rank-glow) 45%,transparent))}
+.prf-3d-crown{letter-spacing:2px;font-size:12px;animation:anime-crown 2s ease-in-out infinite}
+@keyframes anime-sky{to{background-position:0 0,120px -60px}}@keyframes anime-rays{to{transform:rotate(360deg)}}@keyframes anime-pulse{50%{transform:scale(1.07);opacity:.18}}@keyframes anime-sparks{0%{transform:translate3d(0,0,0) scale(.4);opacity:0}20%{opacity:1}85%{opacity:.7}100%{transform:translate3d(16px,-250px,0) scale(.2);opacity:0}}@keyframes anime-lightning{0%,85%,89%,93%,100%{opacity:0}86%,90%{opacity:.7}}@keyframes anime-crown{50%{text-shadow:0 0 25px #ffec8b,0 0 50px #f7ae3e}}
+@media(prefers-reduced-motion:reduce){.prf-anime-sky,.prf-anime-sky:after,.prf-anime-energy,.prf-anime-embers i,.prf-anime-lightning,.prf-3d-crown{animation:none}}
