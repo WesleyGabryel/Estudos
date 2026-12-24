@@ -8,7 +8,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const safeUrl=s=>{try{const u=new URL(s);return ['http:','https:'].includes(u.protocol)?u.href:'#'}catch{return '#'}};
 const key='rota-prf-v1',initial={sessions:[],flash:{},errors:{},tasks:{},watch:INITIAL_WATCH};
 let state;try{state={...structuredClone(initial),...JSON.parse(localStorage.getItem(key)||'{}')}}catch{state=structuredClone(initial)}
-function save(){try{localStorage.setItem(key,JSON.stringify(state));return true}catch{toast('Não foi possível salvar neste navegador.');return false}}
+function save(){try{localStorage.setItem(key,JSON.stringify(state));window.rotaCloudSave?.();return true}catch{toast('Não foi possível salvar neste navegador.');return false}}
 function dateKey(d=new Date()){return new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Porto_Velho',year:'numeric',month:'2-digit',day:'2-digit'}).format(d)}
 function dayOfWeek(){return new Date(dateKey()+'T12:00:00').getDay()}
 function dateLabel(d){if(!d)return 'Não informado';const [y,m,day]=d.split('-');return day+'/'+m+'/'+y}
