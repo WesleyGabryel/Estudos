@@ -1,0 +1,11 @@
+/* Personagem anime animado — somente apresentação */
+.anime-evolution{display:flex;flex-direction:column;align-items:center;gap:7px;max-width:230px;margin:0 auto;padding:12px 8px;color:inherit}
+.anime-energy{width:110px;height:110px;display:grid;place-items:center;position:relative;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--anime-aura) 35%,transparent),transparent 72%);filter:drop-shadow(0 0 12px var(--anime-aura));animation:anime-pulse 2.4s ease-in-out infinite}
+.anime-hero{font-size:67px;line-height:1;display:block;animation:anime-float 2.8s ease-in-out infinite;transform-origin:center bottom}
+.anime-flare{position:absolute;right:1px;bottom:8px;font-size:25px;animation:anime-flicker 1.4s infinite}
+.anime-particle{position:absolute;color:var(--anime-aura);font-size:20px;animation:anime-spark 2s ease-in-out infinite}
+.anime-particle.p1{left:3px;top:10px}.anime-particle.p2{right:4px;top:0;animation-delay:.7s}.anime-particle.p3{left:10px;bottom:8px;animation-delay:1.1s}
+.anime-label{text-align:center;display:grid;gap:3px}.anime-label strong{font-size:15px}.anime-label small{font-size:11px;opacity:.85}
+.anime-meter{height:5px;width:100%;border-radius:99px;background:#ffffff24;overflow:hidden}.anime-meter i{height:100%;display:block;border-radius:inherit;background:var(--anime-aura);box-shadow:0 0 8px var(--anime-aura)}
+@keyframes anime-float{50%{transform:translateY(-8px) rotate(-3deg)}}@keyframes anime-pulse{50%{filter:drop-shadow(0 0 23px var(--anime-aura));transform:scale(1.04)}}@keyframes anime-flicker{50%{opacity:.5;transform:scale(1.2)}}@keyframes anime-spark{50%{opacity:.25;transform:translateY(-12px)}}
+@media(prefers-reduced-motion:reduce){.anime-energy,.anime-hero,.anime-flare,.anime-particle{animation:none}}
