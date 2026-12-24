@@ -1,0 +1,27 @@
+/* PRF BLACK // TITANIUM — refinamento cinematográfico leve */
+:root{--prf-gold:#f7cb57;--prf-ink:#08090c}
+body{background:linear-gradient(145deg,#08090b,#101318 54%,#08090b)!important}
+.sidebar{box-shadow:12px 0 48px #0009!important}
+.brand{filter:drop-shadow(0 7px 14px #0007)}
+.brand-mark{position:relative;isolation:isolate}
+.brand-mark::after{content:"";position:absolute;inset:2px;border-radius:8px;border:1px solid #fff5;pointer-events:none}
+.topbar{border-bottom:1px solid #66512755!important}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(117deg,#080a0e 5%,#161b22 56%,#2a2619 100%)!important;border:1px solid #8b703c!important}
+.hero::before{content:"";position:absolute;inset:-65%;width:auto;height:auto;top:-65%;right:-65%;border-radius:0;background:conic-gradient(from 90deg at 50% 50%,transparent 0deg,#d1a44412 55deg,transparent 105deg,transparent 220deg,#f7cb5710 260deg,transparent 320deg)!important;animation:prf-sweep 24s linear infinite;pointer-events:none;z-index:-1}
+.hero::after{background:linear-gradient(100deg,transparent 40%,#e7b7480d 50%,transparent 60%),repeating-linear-gradient(125deg,transparent 0 49px,#f7cb5708 50px 51px,transparent 52px 95px)!important}
+@keyframes prf-sweep{to{transform:rotate(360deg)}}
+.hero h2{font-weight:900!important;letter-spacing:-2px!important}
+.hero .button{box-shadow:0 9px 24px #0009!important}
+.metric,.panel,.quick,.flash-card{position:relative;isolation:isolate;overflow:hidden;transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease!important}
+.metric::after,.panel::after,.quick::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(300px circle at var(--card-x,50%) var(--card-y,50%),#f7cb5718,transparent 72%);transition:opacity .2s ease;z-index:-1}
+@media(hover:hover) and (pointer:fine){.metric:hover::after,.panel:hover::after,.quick:hover::after{opacity:1}.metric:hover,.panel:hover,.quick:hover{transform:translateY(-3px)!important;border-color:#967c43!important}}
+.metric-value{font-weight:850!important;font-variant-numeric:tabular-nums}
+.page-heading h1{background:linear-gradient(105deg,#fff 35%,#f5d27a 90%);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+#prf-live-clock{display:inline-flex;align-items:center;gap:7px;font-size:12px;letter-spacing:.08em;color:#f5cc68;font-weight:800;background:#2a2417;border:1px solid #645029;border-radius:10px;padding:8px 11px;font-variant-numeric:tabular-nums}
+#prf-live-clock::before{content:"";width:6px;height:6px;background:#f5c646;border-radius:50%;box-shadow:0 0 10px #f5c646aa}
+#prf-top-button{position:fixed;bottom:86px;right:26px;z-index:44;width:42px;height:42px;border-radius:14px;background:#191d23;color:#f5c646;border:1px solid #6d592f;box-shadow:0 10px 25px #0009;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .2s,transform .2s}
+#prf-top-button.visible{opacity:1;pointer-events:auto;transform:translateY(0)}
+#prf-top-button:hover{background:#39301c}
+::selection{background:#f5c646;color:#08090b}
+@media(max-width:760px){#prf-live-clock{display:none}#prf-top-button{right:17px;bottom:75px;width:39px;height:39px}.hero::before{animation:none}}
+@media(prefers-reduced-motion:reduce){.hero::before{animation:none!important}.metric,.panel,.quick{transition:none!important}}
