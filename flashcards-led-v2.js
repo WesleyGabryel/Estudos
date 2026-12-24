@@ -14,24 +14,13 @@ const base=flashView;
 flashView=()=>{const f=current();if(f&&cardId!==f.id){cardId=f.id;clear()}let html=base();if(!f)return html;const extra='<section class="voice-led"><h2>🎙 Desafio por voz <span class="xp-led">+10 XP por acerto</span></h2><p>Responda sem olhar o verso. A correção é automática, mas aproximada.</p><div class="voice-led-buttons"><button type="button" class="button" data-led="mic">🎙️ '+(active?'Ouvindo...':'Falar resposta')+'</button><button type="button" class="button secondary" data-led="check">⚡ Corrigir e ganhar XP</button></div><label for="led-answer">Sua resposta:</label><textarea id="led-answer" rows="3" placeholder="Fale ou digite sua resposta aqui...">'+esc(heard)+'</textarea><p class="voice-led-status" role="status" aria-live="polite">'+esc(feedback)+'</p><small>Permita o microfone no navegador. Requer HTTPS ou localhost. Se a voz falhar, digite. A comparação não substitui o gabarito.</small></section>';return html.replace('<div class="flash-grade">',extra+'<div class="flash-grade">')};
 function check(){const f=current();if(!f)return;heard=document.querySelector('#led-answer')?.value.trim()||heard;if(!heard){feedback='Ei, recruta! Primeiro responda. Não vale fugir da questão!';render();speech(feedback);return}if(locked){feedback='Esse cartão já foi corrigido. Passe ao próximo para ganhar mais XP.';render();return}locked=true;const ok=evaluate(heard,f.back);flashState.flipped=true;if(ok){feedback='ACERTOU! +10 XP! Boa, recruta! É assim que se conquista a aprovação!';earn(10)}else{feedback='Errou, cabeça-dura! Larga de chutar e presta atenção! Macete: leia o gabarito, explique com suas palavras e repita sem olhar. Amanhã você acerta!'}render();speech(feedback)}
 function status(message){feedback=message;const p=document.querySelector('.voice-led-status');if(p)p.textContent=message}
-async function mic(){
+function mic(){
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!window.isSecureContext){status('ERRO: conexão não segura. Abra o endereço https:// do site.');return}
- if(!navigator.mediaDevices?.getUserMedia){status('ERRO: navegador sem acesso à API do microfone.');return}
- if(!SR){status('ERRO: reconhecimento de fala não disponível neste navegador. No Linux, experimente Google Chrome atualizado.');return}
- if(active){active.stop();active=null;status('Gravação interrompida.');return}
+ if(!window.isSecureContext){status('ERRO: conexão não segura. Abra o endereço HTTPS do site.');return}
+ if(!SR){status('Reconhecimento de voz indisponível neste navegador. Experimente Google Chrome.');return}
+ if(active){active.stop();status('Encerrando escuta...');return}
  const button=document.querySelector('[data-led="mic"]');
- if(button)button.textContent='Verificando microfone...';
- let stream;
- try{
-   stream=await navigator.mediaDevices.getUserMedia({audio:true});
-   const track=stream.getAudioTracks()[0];
-   if(!track||track.readyState!=='live')throw new Error('Microfone sem faixa de áudio ativa');
- }catch(e){
-   status('Falha ao acessar microfone: '+(e.name||'erro')+' — '+(e.message||'sem detalhes')+'. Confira a entrada de áudio no Linux.');
-   if(button)button.textContent='🎙️ Falar resposta';
-   return;
- }finally{stream?.getTracks().forEach(t=>t.stop())}
+
  const f=current(),r=new SR();
  active=r;r.lang='pt-BR';r.interimResults=true;r.continuous=false;r.maxAlternatives=1;
  let received=false;
