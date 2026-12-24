@@ -1,5 +1,5 @@
 let category='Todos',audioCtx,recognition;
-let speak,motivation;
+let speak,motivation=()=>'';
 function ping(){if(!state.sound||!window.AudioContext)return;audioCtx??=new AudioContext();let o=audioCtx.createOscillator(),g=audioCtx.createGain(),t=audioCtx.currentTime;o.frequency.setValueAtTime(520,t);o.frequency.exponentialRampToValueAtTime(900,t+.11);g.gain.setValueAtTime(.045,t);g.gain.exponentialRampToValueAtTime(.001,t+.18);o.connect(g).connect(audioCtx.destination);o.start();o.stop(t+.19)}
 const originalFlash=flashView;
 let transcript='';
