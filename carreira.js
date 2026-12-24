@@ -24,8 +24,10 @@ const darkFantasyPhotos=["https://tripo-public.tripo3d.ai/studio/project/c891b5b
 function retrato(i,large=false){
  const n=Math.max(0,Math.min(14,i));const tier=Math.floor(n/3);
  const src=darkFantasyPhotos[Math.min(7,Math.floor(n*8/15))];
+ const size=(0.53+n*0.033).toFixed(3);
+ const ranks=['INICIANTE','APRENDIZ','ASPIRANTE','RECRUTA','GUARDIÃO','CAÇADOR','SENTINELA','COMBATENTE','EXECUTOR','CAVEIRA','ESPECTRO','GENERAL','TITÃ','SOBERANO','REI CAVEIRA'];
  const glow=n>=12?'#ffd46e':n>=9?'#b49aff':n>=6?'#50e5ff':n>=3?'#67b7ff':'#a8d6ff';
- return '<span class="prf-3d-stage prf-3d-tier-'+tier+' prf-photo-hero" style="--rank-glow:'+glow+';--rank-power:'+n+'"><span class="prf-anime-sky"></span><img class="prf-photo-warrior" src="'+src+'" loading="'+(large?'eager':'lazy')+'" alt="Guerreiro caveira de fantasia sombria, evolução '+(n+1)+'" onerror="this.style.opacity=0.15"><span class="prf-anime-embers" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="prf-3d-rank">FORMA '+String(n+1).padStart(2,'0')+'</span></span>';
+ return '<span class="prf-3d-stage prf-3d-tier-'+tier+' prf-photo-hero prf-warrior-form-'+n+'" style="--rank-glow:'+glow+';--rank-power:'+n+';--warrior-size:'+size+'"><span class="prf-anime-sky"></span><img class="prf-photo-warrior" src="'+src+'" loading="'+(large?'eager':'lazy')+'" alt="Guerreiro caveira de fantasia sombria, evolução '+(n+1)+'" onerror="this.style.opacity=0.15"><span class="prf-anime-embers" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="prf-3d-rank">FORMA '+String(n+1).padStart(2,'0')+'</span></span>';
 }
 function carreira(){
  const xp=levelXP(),i=forma(xp),next=etapas[i+1],min=etapas[i][0],pct=next?(xp-min)/(next[0]-min)*100:100;
