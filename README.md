@@ -1,18 +1,45 @@
+<p align="center"><img src="./docs/banner.svg" width="100%" alt="Estudos — Central independente de preparação para concursos, com foco na área administrativa da PRF. Sem vínculo com a Polícia Rodoviária Federal."></p>
+
 # Estudos
 
 Central independente de preparação para concursos, com foco na área administrativa da PRF. Sem vínculo com a Polícia Rodoviária Federal.
 
-## Executar
+[![Verificações](https://github.com/WesleyGabryel/Estudos/actions/workflows/checks.yml/badge.svg)](https://github.com/WesleyGabryel/Estudos/actions/workflows/checks.yml)
 
-Na raiz do projeto rode `python3 -m http.server 8080` e abra http://localhost:8080. Para usar o microfone fora do localhost, sirva por HTTPS. Não há instalação de dependências de produção.
+**Tecnologias:** HTML, CSS, JavaScript, Firebase (configuração opcional)
 
-## Dados e estudo
+## Começar
 
-- O histórico, o XP e as notas ficam em localStorage no navegador. Não há sincronização com o GitHub. Limpar os dados do site apaga o progresso.
-- A IA opcional usa Qwen2.5-0.5B-Instruct via Transformers.js em um worker local (cerca de 550 MB de download, cache conforme disponibilidade). A consulta rápida usa regras e busca local. O diagnóstico ordena assuntos por erros e omissões com mais peso nas tentativas recentes. A busca por exemplos usa frequência inversa de termos do banco local.
-- A revisão usa intervalos de 1, 3, 7 e 15 dias. Os erros voltam no dia seguinte. A classificação não prevê aprovação oficial.
-- Os simulados misturam treinos autorais por formato e uma seleção adaptada da FGV, TCE-RR, tipo 1, questões 11 a 20. Os links originais estão no site.
-- O radar é uma seleção manual com data de consulta. Confira prazos nos editais.
+Na raiz, execute:
+
+```bash
+python3 -m http.server 8080
+```
+
+Abra [http://localhost:8080](http://localhost:8080). Para testar recursos que precisam de HTTPS, use a publicação HTTPS ou localhost.
+
+## O que explorar
+
+- Simulados, flashcards, revisão e acompanhamento do desempenho.
+- Cronômetro, registro de sessões e XP com evolução visual.
+- Login Google e salvamento dependem da configuração Firebase descrita abaixo.
+- Não substitui editais oficiais ou preparação com fontes confiáveis.
+
+## Créditos e contexto
+
+Projeto educacional independente; preserve as referências de conteúdo e mídia descritas na documentação.
+
+## Qualidade
+
+O workflow de [verificações](https://github.com/WesleyGabryel/Estudos/actions/workflows/checks.yml) acompanha mudanças no repositório. As verificações automatizadas não equivalem a testes completos de uso.
+
+[Inspecionar o código e histórico](https://github.com/WesleyGabryel/Estudos/commits/main) · [Relatar um problema](https://github.com/WesleyGabryel/Estudos/issues)
+
+## Detalhes do estudo e dos dados
+
+- Revisões em 1, 3, 7 e 15 dias; erros retornam no dia seguinte. Os resultados não preveem aprovação.
+- O banco mistura treinos autorais e seleção adaptada de questões. Confira as fontes e os editais oficiais.
+- Sem configuração de nuvem, o progresso permanece no navegador.
 
 ## Mídia
 
@@ -33,3 +60,6 @@ Fotos da PRF creditadas no rodapé. [Brasão da PRF](https://commons.wikimedia.o
 6. As alterações do progresso passam a ser enviadas automaticamente ao Firestore. Confira a indicação **Salvo no Google ✓**. Sem internet ou sem configuração, o progresso permanece apenas neste navegador até a sincronização funcionar.
 
 **Atenção:** ao entrar numa conta que já possui progresso na nuvem, o progresso da nuvem substitui o progresso local desse navegador. Faça a primeira conexão com a conta desejada. A sincronização atual grava um documento de progresso por usuário; edições simultâneas em vários dispositivos usam a última gravação. Não há sincronização Google ativa antes de configurar o projeto e as regras.
+
+
+[Acompanhar versões](https://github.com/WesleyGabryel/Estudos/releases)

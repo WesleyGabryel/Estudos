@@ -1,0 +1,41 @@
+name: Publicar primeira versão
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/releases/v1.0.0-beta.1.md'
+      - '.github/workflows/first-release.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: first-release
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 tools/verify_project.py
+  release:
+    needs: verify
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Criar pré-release sem substituir versão existente
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view v1.0.0-beta.1 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release já existe — preservada."
+            exit 0
+          fi
+          gh release create v1.0.0-beta.1 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Estudos v1.0.0-beta.1" --notes-file docs/releases/v1.0.0-beta.1.md --prerelease
